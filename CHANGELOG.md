@@ -25,6 +25,13 @@
 * Use compaction `keep.tokens` and `buffer`, deploy commands to `commands/`, and remove `CLAUDE.md` from default instructions.
 * Disable the metrics plugin by default pending its V2 API migration; retain local development infrastructure and metrics data.
 
+## [0.8.1](https://github.com/marcusburghardt/ansible-role-ai/compare/v0.8.0...v0.8.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **agents:** avoid forced session restarts ([a7b495e](https://github.com/marcusburghardt/ansible-role-ai/commit/a7b495e74d4642012b443a7358289f36340ba217))
+
 ## [0.8.0](https://github.com/marcusburghardt/ansible-role-ai/compare/v0.7.0...v0.8.0) (2026-11-27)
 
 
