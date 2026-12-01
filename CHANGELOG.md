@@ -12,6 +12,10 @@
 * Verify the `opencode` launcher after installation, remove dangling symlinks left by earlier installs, and recreate `opencode` from the `opencode2` alias when needed. `@opencode/cli` publishes both names for the same executable.
 * Accept common read-only agent utilities in the default permission list (`base64`, `comm`, `command -v`, `uniq`, `buf lint*`, `git worktree`), and document agent execution and commit-type rules (exit-status capture, assignment-prefix avoidance, `TZ=UTC` parity, and repository-enforced type lists).
 
+### Bug Fixes
+
+* Avoid forced session restarts at token/turn-count thresholds. Prefer automatic compaction and nonblocking recovery checkpoints, requiring an observed context limitation before requesting a fresh session.
+
 ### Breaking Changes
 
 * Migrate to OpenCode V2 (`@opencode/cli`), removing the V1 npm package before installation.

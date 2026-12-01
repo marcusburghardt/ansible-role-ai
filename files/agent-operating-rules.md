@@ -20,13 +20,16 @@ every task. Repository-level rules still take precedence on conflicts.
 
 ## Context budget
 
-- Treat roughly **150,000 tokens of context** or **100 assistant turns** as a
-  checkpoint. Past that point every turn re-sends the whole transcript and
-  cost grows much faster than progress.
-- At a checkpoint: summarise the objective, current state, decisions, and
-  remaining work; write it to a handoff or task file; then tell the user to
-  continue in a **fresh session** from that handoff.
-- Prefer several focused sessions over one very long one.
+- Continue authorized work until completion or a genuine blocker. Do not stop
+  solely because a token or turn-count threshold has been reached.
+- Use automatic context compaction when available rather than requiring the
+  user to restart an otherwise productive session.
+- Maintain concise recovery checkpoints at meaningful task boundaries without
+  pausing work or requiring user intervention. Record the objective, current
+  state, decisions, and remaining work in an appropriate handoff or task file.
+- Request a fresh session only when a concrete context limitation prevents
+  reliable continuation and compaction is unavailable or insufficient. Explain
+  the observed limitation and save a resumable handoff with the exact next action.
 - Keep exploration in subagents. Their reports become part of the parent
   transcript, so ask for conclusions and file references, not full files.
 - Do not paste large file contents into the conversation. Read the ranges

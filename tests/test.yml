@@ -208,6 +208,20 @@
           - "'Do not end a turn with a rhetorical confirmation' in (_ai_operating_rules.content | b64decode)"
           - "'Batch independent decisions into one question' in (_ai_operating_rules.content | b64decode)"
 
+    - name: Verify context management preserves autonomous continuation
+      ansible.builtin.assert:
+        that:
+          - "'Continue authorized work until completion or a genuine blocker' in (_ai_operating_rules.content | b64decode)"
+          - "'solely because a token or turn-count threshold has been reached' in (_ai_operating_rules.content | b64decode)"
+          - "'Use automatic context compaction when available' in (_ai_operating_rules.content | b64decode)"
+          - "'pausing work or requiring user intervention' in (_ai_operating_rules.content | b64decode)"
+          - "'Request a fresh session only when a concrete context limitation prevents' in (_ai_operating_rules.content | b64decode)"
+          - "'compaction is unavailable or insufficient' in (_ai_operating_rules.content | b64decode)"
+          - "'the observed limitation and save a resumable handoff with the exact next action' in (_ai_operating_rules.content | b64decode)"
+          - "'150,000 tokens' not in (_ai_operating_rules.content | b64decode)"
+          - "'100 assistant turns' not in (_ai_operating_rules.content | b64decode)"
+          - "'then tell the user to' not in (_ai_operating_rules.content | b64decode)"
+
     - name: Collect rendered shell permission rules
       ansible.builtin.set_fact:
         _ai_shell_permissions: "{{ _ai_config.permissions | selectattr('action', 'equalto', 'shell') | list }}"

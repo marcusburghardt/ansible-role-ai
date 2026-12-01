@@ -892,8 +892,11 @@ python3 ~/bin/pr_workflow.py validate-pr-title --title "feat: add cache"
 The role also deploys `agent-operating-rules.md` to `~/.config/opencode/`. It sets
 session-level guardrails that are independent of any repository:
 
-- **Context budget**: treat ~150k tokens or ~100 assistant turns as a checkpoint,
-  write a handoff, and continue in a fresh session.
+- **Context budget**: continue authorized work without token/turn-count restart
+  thresholds, use automatic compaction when available, and save recovery
+  checkpoints without interrupting progress. Request a fresh session only when
+  an observed context limitation prevents reliable continuation and compaction
+  cannot resolve it; explain the limitation and preserve a resumable handoff.
 - **Shell hygiene**: always set an explicit `timeout` (120s default, 600s max), and
   never use `--watch`, `tail -f`, `sleep` polling, or interactive commands.
 - **Delegation**: one bounded unit of work per subagent call; ask for conclusions
