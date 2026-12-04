@@ -222,6 +222,47 @@
           - "'100 assistant turns' not in (_ai_operating_rules.content | b64decode)"
           - "'then tell the user to' not in (_ai_operating_rules.content | b64decode)"
 
+    - name: Verify scope and change-delivery guidance is deployed
+      ansible.builtin.assert:
+        that:
+          - "'## Deliverables and scope' in (_ai_operating_rules.content | b64decode)"
+          - "'Establish the smallest requested deliverable' in (_ai_operating_rules.content | b64decode)"
+          - "'production adoption or execution' in (_ai_operating_rules.content | b64decode)"
+          - "'Never present incomplete evidence as production-ready' in (_ai_operating_rules.content | b64decode)"
+          - "'never bypass a mandatory gate to finish' in (_ai_operating_rules.content | b64decode)"
+
+    - name: Verify external integration guidance is deployed
+      ansible.builtin.assert:
+        that:
+          - "'## External integrations' in (_ai_operating_rules.content | b64decode)"
+          - "'validate a representative' in (_ai_operating_rules.content | b64decode)"
+          - "'Prefer documented read-only operations' in (_ai_operating_rules.content | b64decode)"
+          - "'before requesting broader' in (_ai_operating_rules.content | b64decode)"
+          - "'Never request, expose, or expand credentials' in (_ai_operating_rules.content | b64decode)"
+
+    - name: Verify proportional validation guidance is deployed
+      ansible.builtin.assert:
+        that:
+          - "'## Validation' in (_ai_operating_rules.content | b64decode)"
+          - "'Run focused tests while iterating' in (_ai_operating_rules.content | b64decode)"
+          - "'Track which revision and scope a result covers' in (_ai_operating_rules.content | b64decode)"
+          - "'Report exactly what was validated and what was not' in (_ai_operating_rules.content | b64decode)"
+          - "'inspect agent-added flags, wrappers, and environment' in (_ai_operating_rules.content | b64decode)"
+
+    - name: Read deployed commit standards
+      ansible.builtin.slurp:
+        src: "{{ ai_opencode_config_dir }}/commit.md"
+      register: _ai_commit_standards
+
+    - name: Verify signing guidance preserves the configured signer
+      ansible.builtin.assert:
+        that:
+          - "'## Signing' in (_ai_commit_standards.content | b64decode)"
+          - "'configured signing mechanism' in (_ai_commit_standards.content | b64decode)"
+          - "'Do not introduce signing overrides' in (_ai_commit_standards.content | b64decode)"
+          - "'Never disable signing, bypass hooks' in (_ai_commit_standards.content | b64decode)"
+          - "'Report the blocker when the configured path cannot' in (_ai_commit_standards.content | b64decode)"
+
     - name: Collect rendered shell permission rules
       ansible.builtin.set_fact:
         _ai_shell_permissions: "{{ _ai_config.permissions | selectattr('action', 'equalto', 'shell') | list }}"
