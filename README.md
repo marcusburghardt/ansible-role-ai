@@ -862,6 +862,9 @@ The role deploys two instruction files to `~/.config/opencode/`:
 - **Conventional Commits** message format, including the standard type set
 - **Signed-off-by** trailer on all commits (via `git commit -s`)
 - **Assisted-by** trailer on AI-assisted commits (identifying tool and model)
+- **Signing safeguards**: use the configured signing mechanism without adding
+  overrides or weakening key security, and report signing blockers instead of
+  bypassing them
 
 `pr.md` establishes:
 
@@ -906,6 +909,19 @@ session-level guardrails that are independent of any repository:
   ambiguity, credentials, or an unavailable mandatory gate. Do not end a turn
   with a rhetorical confirmation, and batch independent decisions into one
   question with options.
+- **Deliverables and scope**: establish the smallest requested deliverable
+  before expanding implementation, and keep preparation or inspection separate
+  from production adoption or execution. Partial results are acceptable only
+  with explicit limitations.
+- **External integrations**: validate a representative end-to-end path before
+  building extensively, prefer documented read-only operations, and investigate
+  lower-privilege access before requesting broader permissions.
+- **Validation**: run focused tests while iterating and the required full suite
+  at delivery boundaries; track which revision a result covers and report what
+  was and was not validated.
+- **Failure diagnosis**: inspect agent-added flags, wrappers, and environment
+  overrides before blaming credentials or user configuration, and do not ask
+  the user to repeat an intervention without new evidence.
 
 The file is loaded after `coding-standards.md`, so repository-level rules still win
 on conflicts. Override `ai_opencode_instructions` to reorder or remove it.
