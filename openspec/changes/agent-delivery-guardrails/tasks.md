@@ -27,5 +27,3 @@
 - [x] 3.2 Update `README.md` to describe the operating-rule and signing
   safeguards.
 - [x] 3.3 Run `make lint` and `make test`.
-- [ ] 3.4 Release the role through its normal workflow and refresh the installed
-  Galaxy role before applying the playbook.

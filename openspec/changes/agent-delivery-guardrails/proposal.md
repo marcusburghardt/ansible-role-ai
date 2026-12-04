@@ -52,5 +52,8 @@ None.
 - **Defaults**: no new role variables.
 - **Compatibility**: instruction-only additions. No deployment behavior,
   permissions, credentials, or task ordering changes.
+- **Out of scope**: releasing the role, refreshing the installed Galaxy role,
+  and applying the playbook. These are environment operations tracked
+  separately from this change.
 - **Consumers**: environment-specific overrides remain unnecessary; the
   guidance is generic and ships with the role.
