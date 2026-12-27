@@ -25,6 +25,26 @@
 * Use compaction `keep.tokens` and `buffer`, deploy commands to `commands/`, and remove `CLAUDE.md` from default instructions.
 * Disable the metrics plugin by default pending its V2 API migration; retain local development infrastructure and metrics data.
 
+## [0.9.0](https://github.com/marcusburghardt/ansible-role-ai/compare/v0.8.1...v0.9.0) (2026-12-27)
+
+
+### Features
+
+* **agents:** add delivery and signing guardrails ([10539df](https://github.com/marcusburghardt/ansible-role-ai/commit/10539dfb47905b2c073340dedbbc8d7ae02cd3f0))
+* **ai:** deny OpenCode commit-hook bypasses ([3efbc6b](https://github.com/marcusburghardt/ansible-role-ai/commit/3efbc6bce2483eac316b60e6be576f36186c90c3))
+
+
+### Miscellaneous
+
+* **deps:** Bump googleapis/release-please-action from 5.0.0 to 5.0.4 ([e469b1d](https://github.com/marcusburghardt/ansible-role-ai/commit/e469b1d57d5976b38e6533c00dfdc124557e559d))
+* **deps:** Bump googleapis/release-please-action from 5.0.0 to 5.0.4 ([6159667](https://github.com/marcusburghardt/ansible-role-ai/commit/61596670795bcbdaf289e4a557d06dd02ae8053c))
+* **openspec:** archive agent-delivery-guardrails ([36fddc2](https://github.com/marcusburghardt/ansible-role-ai/commit/36fddc2a82b9198868e9709f3d1bdde96db207c9))
+
+
+### Documentation
+
+* **openspec:** scope release out of delivery guardrails ([8e05347](https://github.com/marcusburghardt/ansible-role-ai/commit/8e05347416b1111a723c65b0b63b341baf840b05))
+
 ## [0.8.1](https://github.com/marcusburghardt/ansible-role-ai/compare/v0.8.0...v0.8.1) (2026-12-01)
 
 
