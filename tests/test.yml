@@ -262,6 +262,8 @@
           - "'Do not introduce signing overrides' in (_ai_commit_standards.content | b64decode)"
           - "'Never disable signing, bypass hooks' in (_ai_commit_standards.content | b64decode)"
           - "'Report the blocker when the configured path cannot' in (_ai_commit_standards.content | b64decode)"
+          - "'Never bypass the commit hook with' in (_ai_commit_standards.content | b64decode)"
+          - "'by overriding hook configuration' in (_ai_commit_standards.content | b64decode)"
 
     - name: Collect rendered shell permission rules
       ansible.builtin.set_fact:
@@ -275,6 +277,16 @@
           - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git config *') | map(attribute='effect') | list == ['ask']"
           - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git config --get*') | map(attribute='effect') | list == ['allow']"
           - "_ai_shell_resources.index('git config --get*') < _ai_shell_resources.index('git config *')"
+          - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git commit *--no-verify*') | map(attribute='effect') | list == ['deny']"
+          - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git commit -n *') | map(attribute='effect') | list == ['deny']"
+          - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git commit * -n *') | map(attribute='effect') | list == ['deny']"
+          - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git commit * -n') | map(attribute='effect') | list == ['deny']"
+          - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git -c core.hooksPath=*') | map(attribute='effect') | list == ['deny']"
+          - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git config core.hooksPath*') | map(attribute='effect') | list == ['deny']"
+          - "_ai_shell_permissions | selectattr('resource', 'equalto', 'git config * core.hooksPath*') | map(attribute='effect') | list == ['deny']"
+          - "_ai_shell_resources.index('git commit *') < _ai_shell_resources.index('git commit *--no-verify*')"
+          - "_ai_shell_resources.index('git commit *') < _ai_shell_resources.index('git commit -n *')"
+          - "_ai_shell_resources.index('git config *') < _ai_shell_resources.index('git config * core.hooksPath*')"
           - "_ai_shell_resources.index('gh *') < _ai_shell_resources.index('gh api -f *')"
           - "_ai_shell_resources.index('gh *') < _ai_shell_resources.index('gh api * --input *')"
 

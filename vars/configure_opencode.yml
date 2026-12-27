@@ -115,6 +115,17 @@ _ai_opencode_permissions_default:
   - { action: shell, resource: "git rebase *", effect: ask }
   - { action: shell, resource: "git reset *", effect: ask }
   - { action: shell, resource: "git tag *", effect: ask }
+  # --- DENY: commit-hook bypasses ---
+  # Hooks are the local commit validation gate. These denies follow the git
+  # write ask rules so the last matching rule wins, and prevent an approved
+  # commit prompt from turning into a hook-bypassed commit.
+  - { action: shell, resource: "git commit *--no-verify*", effect: deny }
+  - { action: shell, resource: "git commit -n *", effect: deny }
+  - { action: shell, resource: "git commit * -n *", effect: deny }
+  - { action: shell, resource: "git commit * -n", effect: deny }
+  - { action: shell, resource: "git -c core.hooksPath=*", effect: deny }
+  - { action: shell, resource: "git config core.hooksPath*", effect: deny }
+  - { action: shell, resource: "git config * core.hooksPath*", effect: deny }
   # --- ASK: GitHub write operations ---
   # Last match wins: these implicit-write rules follow `gh *` above so field
   # flags and --input cannot bypass the intended confirmation gate.

@@ -107,8 +107,9 @@ python3 ~/bin/commit_lint.py --file .git/COMMIT_EDITMSG
 ```
 
 To check a commit message before committing, write it to a temporary file and
-pass that file to the command. Use `git commit --no-verify` only when a human
-explicitly asks for it; it bypasses an enforced policy.
+pass that file to the command. Never bypass the commit hook with
+`--no-verify` or by overriding hook configuration. If validation fails, fix the
+message and retry.
 
 ## Example
 

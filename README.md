@@ -719,7 +719,9 @@ the API path. `git config` allows only read-only forms (`--get*`, `--list*`,
 `-l*`, `--show-*`); every other `git config` invocation asks, so hooks and
 signing configuration cannot change without review. These rules follow the broad
 `gh *` and read-only `git config` allow rules because the last matching rule
-wins.
+wins. Commit-hook bypasses (`--no-verify`, short `-n`, and `core.hooksPath`
+overrides) are denied after the git write ask rules so they cannot be approved
+into execution.
 
 Validation:
 
